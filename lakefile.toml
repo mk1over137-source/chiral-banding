@@ -1,0 +1,26 @@
+name = "ChiralBand"
+version = "2.0.0"
+defaultTargets = ["ChiralBand", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "8da081f38942c3b2b4930ac863f772106d6ef9d8"
+
+[[lean_lib]]
+name = "ChiralBand"
+globs = ["ChiralBand.+"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, maxHeartbeats = 1000000 }
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

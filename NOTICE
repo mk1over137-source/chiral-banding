@@ -1,0 +1,18 @@
+No single band takes the torus knot T(2,9) to its mirror image — Lean 4 proof
+Version 2.0.0
+Copyright 2026 Mohan Kolli
+https://orcid.org/0009-0008-0270-2045
+
+This software is distributed under the Apache License 2.0.
+
+The definitions in Challenge.lean and ChiralBand/Statement.lean are taken
+from the file statements/arxiv-1809.07619.lean of Left to Solve, credited to
+@myonlinecode1988 and distributed under the Apache License 2.0. Only the
+namespace and the word noncomputable before torusKnot were changed.
+https://github.com/lefttosolve2/open-math-agents
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+
+Lean, Mathlib and Tau Ceti are external dependencies with their own licenses.
+https://github.com/leanprover/lean4
+https://github.com/leanprover-community/mathlib4
+https://github.com/TauCetiProject/TauCeti

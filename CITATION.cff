@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this software version when using the formal proof."
+title: "No single band takes the torus knot T(2,9) to its mirror image: Lean 4 proof"
+type: software
+authors:
+  - family-names: "Kolli"
+    given-names: "Mohan"
+    orcid: "https://orcid.org/0009-0008-0270-2045"
+version: "2.0.0"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - formal verification
+  - torus knot
+  - band surgery
+  - signature of 4-manifolds

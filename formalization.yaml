@@ -1,0 +1,270 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "No single band takes the torus knot T(2,9) to its mirror image"
+  description: >-
+    A band attached to a knot is an embedded square that meets the knot in two
+    opposite edges. The band move replaces these edges by the other two.
+    Smoothing a crossing of a diagram is a band move. Which torus knots T(2,m),
+    with m > 1 odd, can be taken to their mirror image by one such move? A. H.
+    Moore and M. Vazquez showed that among square-free m only m = 5 is possible.
+    C. Livingston showed that only m = 5 and m = 9 are possible for any m and left
+    m = 9 open. For m = 5 a band was found by A. Zeković. This project proves that
+    there is none for m = 9: no smooth band on any smooth representative of T(2,9)
+    in three-space gives a set ambient isotopic to T(2,-9). The proof is by
+    contradiction. The double branched covers of the two knots and the band give a
+    four-dimensional cobordism between lens spaces of order nine with a connected
+    threefold cyclic cover. The two ends are closed so that the cover extends without branching.
+    A rank count then bounds 3 sign(M) - sign(M') below by 8, where M' is the
+    cover of the closed manifold M. But the signature is multiplicative for a
+    finite cover of a closed oriented manifold, so this number is zero. Lean
+    proves the equality for the cover at hand, for topological four-manifolds,
+    by cutting and gluing.
+  authors:
+    - "Mohan Kolli"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mohan Kolli"
+
+classification:
+  arxiv: ["math.GT", "math.AT"]
+  msc2020: ["57K10", "57K40", "57M12", "57N65"]
+
+sources:
+  - title: "Chirally cosmetic bandings of two-strand torus links"
+    authors:
+      - "Mohan Kolli"
+    id: "https://hexagonmath.org/2612.06010v1"
+    type: "paper"
+    location: "Theorem 1"
+    relationship: "independently-proves"
+    note: >-
+      A preprint of 22 December 2026, published on Hexagon without peer review.
+      Its text is mostly written by AI systems. The theorem compared here is its
+      Theorem 1 for bands and knots in three-space. The Lean proof differs from the
+      two proofs in the paper, by the same author, and is outlined in its last
+      section. The paper closes the ends with
+      a branched cover, or uses rho invariants, and cites the signature results it
+      needs. Lean closes them without branching and proves the signature
+      equality. Theorem 2 of the paper, on distance-one surgeries between lens
+      spaces, and its corollary for all links T(2,n) are not formalized.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Chiral smoothings of knots"
+    authors:
+      - "Charles Livingston"
+    id: "doi:10.1017/S0013091520000322"
+    type: "paper"
+    location: "Theorem 12 and Section 5 of arXiv:1809.07619"
+    relationship: "background"
+    note: >-
+      The source of the question. Theorem 12 leaves only m = 5 and m = 9, and
+      Section 5 of the preprint says that the case of T(2,9) is unknown. Web
+      searches on 22 December 2026 found no proof of it, apart from the two claims
+      by J. Yang and T. Ito listed below, which do not stand. No specialist has
+      checked whether the result is new.
+    author_endorsement: "not-contacted"
+  - title: "Formal statement arxiv-1809.07619 of Left to Solve"
+    contributors:
+      - name: "@myonlinecode1988"
+        role: "author of the formal statement"
+    id: "https://lefttosolve.com/p/arxiv-1809.07619"
+    type: "other"
+    relationship: "adapts"
+    note: >-
+      The definitions of torus knots, smooth knots, ambient isotopy, bands and
+      band moves are unchanged except for the namespace and the added word
+      noncomputable before torusKnot. The statement
+      there asks for a conversion of T(2,9) into T(2,-9). The main theorem here
+      is its negation.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+  - title: "A note on band surgery and the signature of a knot"
+    authors:
+      - "Allison H. Moore"
+      - "Mariel Vazquez"
+    id: "doi:10.1112/blms.12397"
+    type: "paper"
+    relationship: "background"
+    note: "Settles the question for square-free m, where only m = 5 is possible. Also arXiv:1806.02440."
+  - title: "Surgeries between lens spaces of type L(n,1) and the Heegaard Floer d-invariant"
+    authors:
+      - "Zhongtao Wu"
+      - "Jingling Yang"
+    id: "arXiv:2504.02325"
+    type: "paper"
+    location: "Theorem 1.1, Remark 1.2 and Corollary 1.5"
+    relationship: "background"
+    note: "Treats the links T(2,n) for all n >= 3 and leaves only n = 5, 9 and 10."
+  - title: "Distance one surgeries on the lens space L(n,1)"
+    authors:
+      - "Jingling Yang"
+    id: "arXiv:2108.06199v1"
+    type: "paper"
+    location: "Corollary 1.5"
+    relationship: "background"
+    note: >-
+      Claimed that T(2,5) is the only nontrivial T(2,n), n odd, with such a band.
+      Withdrawn by the author on 4 April 2025. Not used here.
+  - title: "A note on orientation-reversing distance one surgeries on non-null-homologous knots"
+    authors:
+      - "Tetsuya Ito"
+    id: "doi:10.1090/proc/16964"
+    type: "paper"
+    location: "Corollary 2"
+    relationship: "background"
+    note: >-
+      Claimed that T(2,9) has no such band. The errata, arXiv:2311.08676v2, say
+      that Theorem 2, on which this rests, and other results are invalid. Not used
+      here.
+  - title: "Computation of Gordian distances and H_2-Gordian distances of knots"
+    authors:
+      - "Ana Zeković"
+    id: "doi:10.2298/YJOR131210044Z"
+    type: "paper"
+    location: "Figure 20(a)"
+    relationship: "background"
+    note: "The band that takes T(2,5) to its mirror image. Not formalized."
+  - title: "Distance one lens space fillings and band surgery on the trefoil knot"
+    authors:
+      - "Tye Lidman"
+      - "Allison H. Moore"
+      - "Mariel Vazquez"
+    id: "doi:10.2140/agt.2019.19.2439"
+    type: "paper"
+    relationship: "background"
+    note: "Band moves and distance-one surgeries on lens spaces, through double branched covers. Also arXiv:1710.07418."
+  - title: "Surgery on links and double branched covers of S^3"
+    authors:
+      - "José M. Montesinos"
+    id: "doi:10.1515/9781400881512-015"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The relation between band moves and surgeries on double branched covers.
+      Lean constructs the covers and the cobordism it needs directly.
+  - title: "Algebraic L-Theory and Topological Manifolds"
+    authors:
+      - "Andrew A. Ranicki"
+    id: "Cambridge Tracts in Mathematics 102, Cambridge University Press, 1992"
+    type: "book"
+    location: "Proposition 22.26(ii)"
+    relationship: "background"
+    note: >-
+      Multiplicativity of the signature for finite covers of closed topological
+      manifolds. Lean does not use the general theorem. It proves the equality
+      for the cover that arises here.
+
+related_formalizations:
+  - id: "doi:10.5281/zenodo.25529011"
+    relationship: "supersedes"
+    note: >-
+      Version 1.0.0 of this development, for Lean 4.33.1, by the same author. The
+      proof is the same. The present version 2.0.0 is a port to Lean 4.37.0. It
+      uses Tau Ceti and Mathlib as dependencies in place of 297 adapted files,
+      leaves out what the proof does not need, and adds the mirrored statement and
+      the four checks of the definitions.
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/8c8935520c16b573878d76502db168c89bd0b6a6/statements/arxiv-1809.07619.lean"
+    relationship: "adapts"
+    note: >-
+      The formal statement by @myonlinecode1988, without a proof. The definitions
+      here come from it, and the main theorem is the negation of its statement.
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/335226"
+    relationship: "other"
+    note: "The same proof as a single file, submitted to Left to Solve by the same author on 22 December 2026."
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+    note: >-
+      The modules in ChiralBand/Law take cohomology, cap products, local homology
+      and Poincaré duality from this library.
+
+status:
+  scope: >-
+    Formalized: no single smooth band on a smooth representative of T(2,9) in
+    three-space gives a set ambient isotopic to T(2,-9), and the same with the two
+    knots exchanged. Also four checks of the definitions: T(2,m) with m odd is a
+    smooth knot, T(2,-m) is its reflection, ambient isotopy is an equivalence
+    relation, and bands exist. Not formalized: the band for T(2,5); the results of
+    Livingston, Moore and Vazquez, and Wu and Yang for the other m; the
+    relation between smoothings of diagrams and band moves, and between knots in
+    three-space and in the three-sphere; Theorem 2 of the paper and its corollary
+    for all links T(2,n).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex"]
+      framework: "Codex"
+      tool_setup: >-
+        Wrote the first version of the modules in ChiralBand/Joint for Lean
+        4.33.1: the cobordism of a band, its threefold cover, the closed manifolds
+        and the bound on their signatures.
+      prompting_notes: "Directed by Mohan Kolli. No prompt log is published."
+    - method: "agent"
+      models: ["Anthropic Claude"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Wrote the modules in ChiralBand/Law, which prove that the signature is
+        multiplicative for this cover, and the modules Consistency and Reflection.
+        Ported the whole development to Lean 4.37.0. Wrote the theorem statements
+        and explanations in Challenge.lean, the README and this file. The
+        definitions in Challenge.lean are from Left to Solve.
+      prompting_notes: "Directed by Mohan Kolli. No prompt log is published."
+  spend_usd: "not tracked"
+  notes: >-
+    Mohan Kolli directed the work and is responsible for the submission. AI
+    systems wrote all proofs and the text. The paper names the version of Claude.
+    The version of the model behind Codex was not recorded for this development.
+
+fidelity:
+  divergences: >-
+    Theorem 1 of the paper does not name the ambient space. Its proof starts from
+    a link in three-space and then adds a point at infinity to pass to the
+    three-sphere. Lean uses knots, bands and isotopies in three-space. Livingston
+    works in the three-sphere. The question is the same there, because a knot, a
+    band and an isotopy of the sphere can be moved off a point.
+    Knots are unoriented sets. Livingston asks for the mirror image with reversed
+    string orientation, which is the same knot because torus knots are
+    reversible. The isotopies are continuous families of homeomorphisms and need
+    not be smooth, so the negative statement is at least as strong as with smooth
+    isotopies. The band and the knot it is attached to are smooth. torusKnot 9 is
+    the left-handed knot, and not_convertible_neg_nine covers the other hand.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Anthropic Claude (separate agents)"
+  notes: >-
+    Agents that had not written the proofs compared the statements and
+    definitions in Challenge.lean, the README and this file with the paper, the
+    cited sources and the Lean source. They are Claude models, as is the system
+    that wrote these texts. This is not a review by a person. No person has
+    reviewed the proofs, the statements or the paper.
+
+alignment:
+  namespace: "ChiralBand"
+  statements:
+    - source: "Theorem 1"
+      lean: "ChiralBand.not_convertible_nine"
+      module: "Solution"
+      status: "proved"
+      note: "For smooth bands on smooth representatives in three-space, up to ambient isotopy."
+    - source: "Theorem 1, reflected"
+      lean: "ChiralBand.not_convertible_neg_nine"
+      module: "Solution"
+      status: "proved"
+      note: "Follows from the previous theorem by the reflection in the plane z = 0."
+    - source: "Definitions"
+      lean: "ChiralBand.isSmoothKnot_torusKnot, ChiralBand.torusKnot_neg, ChiralBand.ambientIsotopic_equivalence, ChiralBand.exists_band"
+      module: "Solution"
+      status: "proved"
+      note: "Checks of the definitions. The proof of not_convertible_nine does not use them."
+
+acknowledgements: >-
+  Charles Livingston asked the question. The formal definitions are by
+  @myonlinecode1988 for Left to Solve. The proofs use Lean 4, Mathlib and Tau
+  Ceti.

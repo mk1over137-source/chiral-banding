@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ChiralBand.isSmoothKnot_torusKnot",
+    "ChiralBand.torusKnot_neg",
+    "ChiralBand.ambientIsotopic_equivalence",
+    "ChiralBand.exists_band",
+    "ChiralBand.not_convertible_nine",
+    "ChiralBand.not_convertible_neg_nine"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
