@@ -6,7 +6,7 @@ authors:
   - family-names: "Kolli"
     given-names: "Mohan"
     orcid: "https://orcid.org/0009-0008-0270-2045"
-version: "2.0.0"
+version: "2.1.0"
 license: Apache-2.0
 keywords:
   - Lean 4
@@ -14,3 +14,6 @@ keywords:
   - torus knot
   - band surgery
   - signature of 4-manifolds
+doi: "10.5281/zenodo.25754046"
+date-released: 2026-12-29
+repository-code: "https://github.com/mk1over137-source/chiral-banding"

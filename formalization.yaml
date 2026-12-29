@@ -161,10 +161,8 @@ related_formalizations:
     relationship: "supersedes"
     note: >-
       Version 1.0.0 of this development, for Lean 4.33.1, by the same author. The
-      proof is the same. The present version 2.0.0 is a port to Lean 4.37.0. It
-      uses Tau Ceti and Mathlib as dependencies in place of 297 adapted files,
-      leaves out what the proof does not need, and adds the mirrored statement and
-      the four checks of the definitions.
+      compact proof in version 2.1.0 uses Lean 4.37.1 and retains the six
+      statements and definitions of version 2.0.0.
   - id: "https://github.com/lefttosolve2/open-math-agents/blob/8c8935520c16b573878d76502db168c89bd0b6a6/statements/arxiv-1809.07619.lean"
     relationship: "adapts"
     note: >-
@@ -172,12 +170,12 @@ related_formalizations:
       here come from it, and the main theorem is the negation of its statement.
   - id: "https://github.com/lefttosolve2/open-math-agents/pull/335226"
     relationship: "other"
-    note: "The same proof as a single file, submitted to Left to Solve by the same author on 22 December 2026."
+    note: "The merged single-file proof is the basis for this compact port."
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: "builds-on"
     note: >-
-      The modules in ChiralBand/Law take cohomology, cap products, local homology
-      and Poincaré duality from this library.
+      The compact source includes adapted material from Tau Ceti. See the
+      credits in ChiralBand/Chains.lean.
 
 status:
   scope: >-
@@ -202,7 +200,7 @@ automation:
       tool_setup: >-
         Wrote the first version of the modules in ChiralBand/Joint for Lean
         4.33.1: the cobordism of a band, its threefold cover, the closed manifolds
-        and the bound on their signatures.
+        and the bound on their signatures. Prepared the compact Lean 4.37.1 port.
       prompting_notes: "Directed by Mohan Kolli. No prompt log is published."
     - method: "agent"
       models: ["Anthropic Claude"]
@@ -239,7 +237,7 @@ review:
   reviewers:
     - "Anthropic Claude (separate agents)"
   notes: >-
-    Agents that had not written the proofs compared the statements and
+    For version 2.0.0, agents that had not written the proofs compared the statements and
     definitions in Challenge.lean, the README and this file with the paper, the
     cited sources and the Lean source. They are Claude models, as is the system
     that wrote these texts. This is not a review by a person. No person has

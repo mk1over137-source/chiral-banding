@@ -1,9 +1,8 @@
 -- Credit: @mk1over137-source
 -- ORCID iD: https://orcid.org/0009-0008-0270-2045
-module
 
-public import ChiralBand.Reflection
-public import ChiralBand.Law.End
+import ChiralBand.Reflection
+import ChiralBand.Law.End
 
 /-!
 # Proofs of the statements in `Challenge.lean`
@@ -13,7 +12,6 @@ The definitions come from `ChiralBand.Statement`. The four checks of the definit
 by a reflection.
 -/
 
-public section
 
 namespace ChiralBand
 
