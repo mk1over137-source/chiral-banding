@@ -1,4 +1,8 @@
-import ChiralBand.Trace
+module
+
+public import ChiralBand.Trace
+
+@[expose] public section
 
 noncomputable section
 namespace Chiral.Level

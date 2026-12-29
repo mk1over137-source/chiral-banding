@@ -1,8 +1,12 @@
 -- Credit: @mk1over137-source
 -- ORCID iD: https://orcid.org/0009-0008-0270-2045
 
-import ChiralBand.Reflection
-import ChiralBand.Law.End
+module
+
+public import ChiralBand.Reflection
+public import ChiralBand.Law.End
+
+@[expose] public section
 
 /-!
 # Proofs of the statements in `Challenge.lean`

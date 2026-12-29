@@ -1,4 +1,8 @@
-import ChiralBand.Covering
+module
+
+public import ChiralBand.Covering
+
+@[expose] public section
 
 noncomputable section
 namespace Chiral.Generic

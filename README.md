@@ -1,6 +1,6 @@
 # No single band takes the torus knot T(2,9) to its mirror image
 
-Lean 4 proof of the order-nine case of [Chirally cosmetic bandings of two-strand torus links](https://hexagonmath.org/2612.06010v1) by [Mohan Kolli](https://orcid.org/0009-0008-0270-2045). [Version 2.1.0](https://doi.org/10.5281/zenodo.25754046).
+Lean 4 proof of the order-nine case of [Chirally cosmetic bandings of two-strand torus links](https://hexagonmath.org/2612.06010v1) by [Mohan Kolli](https://orcid.org/0009-0008-0270-2045). [Version 2.1.1](https://doi.org/10.5281/zenodo.25754562).
 
 [Statements](Challenge.lean) · [Proofs](Solution.lean) · [Metadata](formalization.yaml) · Lean 4.37.1 · Mathlib as pinned in [lake-manifest.json](lake-manifest.json) · [Apache License 2.0](LICENSE)
 
@@ -40,7 +40,7 @@ Suppose there is such a band.
 3. **The bound.** Counting ranks and signs of the intersection forms gives $8\le3\sigma(M)-\sigma(M')\le16$. This is `forced_gap` in [Gap.lean](ChiralBand/Gap.lean).
 4. **The signature law.** For a finite cover of a closed oriented manifold the signature is multiplicative, $\sigma(M')=3\sigma(M)$. This is `capped_law` in [End.lean](ChiralBand/Law/End.lean), and it contradicts step 3.
 
-[Trace.lean](ChiralBand/Trace.lean) constructs the trace and its cover. [Degrees.lean](ChiralBand/Degrees.lean) and [Gap.lean](ChiralBand/Gap.lean) compute the maps and the resulting bound. [Pairing.lean](ChiralBand/Pairing.lean) develops the rational middle pairing. In [Covering.lean](ChiralBand/Covering.lean), `Germ.index_as` identifies the signature of this pairing with the one used in the bound. [End.lean](ChiralBand/Law/End.lean) applies the covering argument to these same classes. The proof needs multiplicativity for this particular cover. For the general theorem see [Ranicki, Proposition 22.26(ii)](https://webhomes.maths.ed.ac.uk/~v1ranick/books/topman.pdf#page=254).
+[Pillow.lean](ChiralBand/Pillow.lean) develops the boundary identifications. [Trace.lean](ChiralBand/Trace.lean) constructs the trace and its cover. [Degrees.lean](ChiralBand/Degrees.lean) and [Gap.lean](ChiralBand/Gap.lean) compute the maps and the resulting bound. [Pairing.lean](ChiralBand/Pairing.lean) develops the rational middle pairing. In [Covering.lean](ChiralBand/Covering.lean), `Germ.index_as` identifies the signature of this pairing with the one used in the bound. [End.lean](ChiralBand/Law/End.lean) applies the covering argument to these same classes. The proof needs multiplicativity for this particular cover. For the general theorem see [Ranicki, Proposition 22.26(ii)](https://webhomes.maths.ed.ac.uk/~v1ranick/books/topman.pdf#page=254).
 
 ## Points to check first
 
@@ -65,6 +65,7 @@ On Linux with bubblewrap and Python 3, [scripts/verify.sh](scripts/verify.sh) ru
 
 ## Versions and attribution
 
+- [2.1.1](https://doi.org/10.5281/zenodo.25754562) uses Lean modules throughout and splits the trace construction across two files. All six statements are unchanged. The proof of `face_apply` now uses the public simplex lemmas in Mathlib.
 - [2.1.0](https://doi.org/10.5281/zenodo.25754046) ports the compact proof merged in [Left to Solve PR 335226](https://github.com/lefttosolve2/open-math-agents/pull/335226) to Lean 4.37.1. The six statements and definitions are unchanged from 2.0.0. The proof includes the adapted library material credited in [Chains.lean](ChiralBand/Chains.lean).
 - [2.0.0](https://github.com/mk1over137-source/chiral-banding/tree/9b34217d8d099e7aa79ad51c037912ba88ffe263) uses Lean 4.37.0 with Tau Ceti and Mathlib as dependencies. It adds the reflected statement and the four definition checks. [Palomar version 1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000032&version=1) records this earlier source.
 - [1.0.0](https://doi.org/10.5281/zenodo.25529011) archives the original Lean 4.33.1 proof.

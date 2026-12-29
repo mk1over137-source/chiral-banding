@@ -161,7 +161,7 @@ related_formalizations:
     relationship: "supersedes"
     note: >-
       Version 1.0.0 of this development, for Lean 4.33.1, by the same author. The
-      compact proof in version 2.1.0 uses Lean 4.37.1 and retains the six
+      compact proof in version 2.1.1 uses Lean 4.37.1 and retains the six
       statements and definitions of version 2.0.0.
   - id: "https://github.com/lefttosolve2/open-math-agents/blob/8c8935520c16b573878d76502db168c89bd0b6a6/statements/arxiv-1809.07619.lean"
     relationship: "adapts"

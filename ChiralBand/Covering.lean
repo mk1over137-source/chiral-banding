@@ -1,6 +1,10 @@
-import ChiralBand.Gap
+module
 
-import ChiralBand.Pairing
+public import ChiralBand.Gap
+
+public import ChiralBand.Pairing
+
+@[expose] public section
 noncomputable section
 namespace Germ
 open Set Module CategoryTheory CategoryTheory.Limits Simplicial HomologicalComplex

@@ -1,4 +1,8 @@
-import ChiralBand.Statement
+module
+
+public import ChiralBand.Statement
+
+@[expose] public section
 -- Credit: @mk1over137-source
 -- ORCID iD: https://orcid.org/0009-0008-0270-2045
 /-
@@ -419,11 +423,11 @@ lemma ιChains_comp_subdivApprox_mem_chainRange {n : ℕ} (σ : K _⦋n⦌) :
   rw [hf]
   exact AddSubgroup.add_mem _ (ιChains_comp_pow_f_mem_chainRange R i s hs hfin σ
     (subdivOrder_le_subdivDepth R i s n σ)) hdnext
-private lemma exists_comp_eq_ιChains_comp_subdivApprox {n : ℕ} (σ : K _⦋n⦌) :
+lemma exists_comp_eq_ιChains_comp_subdivApprox {n : ℕ} (σ : K _⦋n⦌) :
     ∃ g : R ⟶ (L.chainComplex R).X n,
       g ≫ (SSet.chainComplexMap i R).f n = K.ιChainComplex σ ≫ (subdivApprox R i h).f n :=
   (mem_chainRange_iff _).1 (ιChains_comp_subdivApprox_mem_chainRange hs hh hfin σ)
-private def subdivRetractionX (n : ℕ) : (K.chainComplex R).X n ⟶ (L.chainComplex R).X n :=
+def subdivRetractionX (n : ℕ) : (K.chainComplex R).X n ⟶ (L.chainComplex R).X n :=
   Cofan.IsColimit.desc (K.isColimitChainComplexXCofan R n) fun σ ↦
     (exists_comp_eq_ιChains_comp_subdivApprox hs hh hfin σ).choose
 private lemma ιChains_subdivRetractionX {n : ℕ} (σ : K _⦋n⦌) :

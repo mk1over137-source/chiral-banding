@@ -1,4 +1,8 @@
-import Solution
+module
+
+public import Solution
+
+@[expose] public section
 open ChiralBand
 example {m : ℤ} (hm : Odd m) : IsSmoothKnot (torusKnot m) := ChiralBand.isSmoothKnot_torusKnot hm
 #print axioms ChiralBand.isSmoothKnot_torusKnot

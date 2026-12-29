@@ -1,4 +1,8 @@
-import ChiralBand.Degrees
+module
+
+public import ChiralBand.Degrees
+
+@[expose] public section
 
 section
 open CategoryTheory hiding Core IsPreconnected Injective

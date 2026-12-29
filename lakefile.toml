@@ -1,5 +1,5 @@
 name = "ChiralBand"
-version = "2.1.0"
+version = "2.1.1"
 defaultTargets = ["ChiralBand", "Challenge", "Solution"]
 
 [[require]]

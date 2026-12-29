@@ -1,4 +1,8 @@
-import ChiralBand.Chains
+module
+
+public import ChiralBand.Chains
+
+@[expose] public section
 
 section
 open CategoryTheory hiding Core IsPreconnected Injective
