@@ -65,7 +65,7 @@ On Linux with bubblewrap and Python 3, [scripts/verify.sh](scripts/verify.sh) ru
 
 ## Versions and attribution
 
-- [2.1.1](https://doi.org/10.5281/zenodo.25754562) uses Lean modules throughout and splits the trace construction across two files. All six statements are unchanged. The proof of `face_apply` now uses the public simplex lemmas in Mathlib.
+- [2.1.1](https://doi.org/10.5281/zenodo.25754562) uses Lean modules throughout and splits the trace construction across two files. All six statements are unchanged. The proofs of `face_apply` and `pull_indices` now use public Mathlib lemmas about simplex coordinates and signatures. In `Covering.lean`, the submersion chart data and two map arguments are explicit.
 - [2.1.0](https://doi.org/10.5281/zenodo.25754046) ports the compact proof merged in [Left to Solve PR 335226](https://github.com/lefttosolve2/open-math-agents/pull/335226) to Lean 4.37.1. The six statements and definitions are unchanged from 2.0.0. The proof includes the adapted library material credited in [Chains.lean](ChiralBand/Chains.lean).
 - [2.0.0](https://github.com/mk1over137-source/chiral-banding/tree/9b34217d8d099e7aa79ad51c037912ba88ffe263) uses Lean 4.37.0 with Tau Ceti and Mathlib as dependencies. It adds the reflected statement and the four definition checks. [Palomar version 1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000032&version=1) records this earlier source.
 - [1.0.0](https://doi.org/10.5281/zenodo.25529011) archives the original Lean 4.33.1 proof.

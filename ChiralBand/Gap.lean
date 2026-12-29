@@ -795,7 +795,7 @@ lemma image_last (p : Shell) (h : (quad p,second p) ≠ (0 : ℂ × ℂ)) :
   split_ifs
   · exact point_eq_iff.mpr (compatible p)
   · rfl
-private lemma near {x y : Shell → ℂ} (hx : Continuous x) (hy : Continuous y)
+lemma near {x y : Shell → ℂ} (hx : Continuous x) (hy : Continuous y)
     (e : ∀ p, ∀ h : (x p,y p) ≠ (0 : ℂ × ℂ), image p = point (x p) (y p) h)
     (p : Shell) (h : (x p,y p) ≠ (0 : ℂ × ℂ)) : ContinuousAt image p := by
   let s : Set Shell := {t | (x t,y t) ≠ (0 : ℂ × ℂ)}
@@ -3105,7 +3105,8 @@ lemma pull_indices [FiniteDimensional ℚ (H2 X)] [FiniteDimensional ℚ (H2 Y)]
     intro x hx
     rw [scale]
     exact mul_pos hd hx
-  · apply pos_mono (-(formOf u)) (-(formOf v)) (pull f)
+  · rw [← sigPos_neg, ← sigPos_neg]
+    apply pos_mono (-(formOf u)) (-(formOf v)) (pull f)
     intro x hx
     change 0 < -(formOf u x) at hx
     change 0 < -(formOf v (pull f x))

@@ -1463,24 +1463,41 @@ lemma shift_exists {f : V → W} {u : V} (h : ContDiffAt ℝ 1 f u)
     ∃ L : V × W → V, ContDiffAt ℝ 1 L (u, 0) ∧
       (∀ᶠ x in 𝓝 u, L (x, 0) = x) ∧ ∀ᶠ p in 𝓝 (u, (0 : W)), f (L p) = f p.1 + p.2 := by
   let hc := (fderiv ℝ f u).ker_closedComplemented_of_finiteDimensional_range
-  let D := (h.hasStrictFDerivAt_fderiv one_ne_zero).implicitFunctionDataOfComplemented f _
-    (LinearMap.range_eq_top.2 s) hc
+  let D : ImplicitFunctionData ℝ V W (fderiv ℝ f u).ker := {
+    leftFun := f
+    leftDeriv := fderiv ℝ f u
+    rightFun := fun x => hc.choose (x - u)
+    rightDeriv := hc.choose
+    pt := u
+    hasStrictFDerivAt_leftFun := h.hasStrictFDerivAt_fderiv one_ne_zero
+    hasStrictFDerivAt_rightFun := hc.choose.comp_hasStrictFDerivAt ((hasStrictFDerivAt_id u).sub_const u)
+    range_leftDeriv := LinearMap.range_eq_top.2 s
+    range_rightDeriv := LinearMap.range_eq_of_proj hc.choose_spec
+    isCompl_ker := LinearMap.isCompl_of_proj hc.choose_spec }
   let e := D.toOpenPartialHomeomorph
   let r (p : V × W) := (f p.1 + p.2, D.rightFun p.1)
   have e₀ : u ∈ e.source := D.pt_mem_toOpenPartialHomeomorph_source
-  have r₀ (x) : r (x, 0) = e x := Prod.ext (add_zero _) rfl
+  have r₀ (x) : r (x, 0) = e x := by
+    rw [show e x = (f x, D.rightFun x) from D.toOpenPartialHomeomorph_apply x]
+    exact Prod.ext (add_zero _) rfl
   have dr : ContDiffAt ℝ 1 D.rightFun u :=
     hc.choose.contDiff.contDiffAt.comp _ (contDiffAt_id.sub contDiffAt_const)
   have d : ContDiffAt ℝ 1 r (u, 0) :=
     ((h.comp _ contDiffAt_fst).add contDiffAt_snd).prodMk (dr.comp _ contDiffAt_fst)
-  have de : ContDiffAt ℝ 1 e.symm (e u) :=
-    ImplicitFunctionData.contDiffAt_implicitFunction (φ := D) h dr one_ne_zero
+  have de : ContDiffAt ℝ 1 e.symm (e u)  := by
+    have de := ImplicitFunctionData.contDiffAt_implicitFunction (φ := D) h dr one_ne_zero
+    have he : D.implicitFunction.uncurry = e.symm := funext fun p => D.implicitFunction_apply
+    rw [he, ← D.toOpenPartialHomeomorph_coe] at de
+    exact de
   refine ⟨e.symm ∘ r, ContDiffAt.comp _ (by rwa [r₀]) d, ?_, ?_⟩
   · filter_upwards [e.open_source.mem_nhds e₀] with x hx
     exact (congrArg e.symm (r₀ x)).trans (e.left_inv hx)
   · filter_upwards [d.continuousAt.eventually_mem
       (e.open_target.mem_nhds ((r₀ u).symm ▸ e.map_source e₀))] with p hp
-    exact congrArg Prod.fst (e.right_inv hp)
+    have he := e.right_inv hp
+    rw [show e (e.symm (r p)) = (f (e.symm (r p)), D.rightFun (e.symm (r p))) from
+      D.toOpenPartialHomeomorph_apply _] at he
+    exact congrArg Prod.fst he
 /-- In each chart the increase in the normal coordinate is a nonnegative multiple
 of the requested displacement, strictly positive on the indicated part of the zero set. -/
 def Move (v : Y → W) (q : V → Y) (u : V) (T : Y × W → Y) (F : Set Y) : Prop :=
@@ -1972,7 +1989,7 @@ lemma high {t : ℝ} (ht : -1 ≤ t) :
     ext k
     constructor
     · rintro ⟨y, rfl⟩
-      exact lt_of_lt_of_eq y.2 (G.fa _).symm
+      exact lt_of_lt_of_eq y.2 (G.fa (i y)).symm
     · intro hk
       obtain ⟨y, rfl⟩ := G.left k (lt_of_le_of_lt ht hk)
       exact ⟨⟨y, lt_of_lt_of_eq hk (G.fa y)⟩, rfl⟩
@@ -3923,7 +3940,7 @@ lemma sheet_high {t : ℝ} (ht : -1 ≤ t) :
     rw [Set.mem_iUnion]
     constructor
     · rintro ⟨r, y, rfl⟩
-      exact lt_of_lt_of_eq y.2 (G.fa _).symm
+      exact lt_of_lt_of_eq y.2 (G.fa (i y)).symm
     · intro hk
       obtain ⟨y, hy⟩ := G.left l.1.2 (lt_of_le_of_lt ht hk)
       have ht : t < h (π y) := by
